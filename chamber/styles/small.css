@@ -795,11 +795,6 @@ dialog::backdrop {
     background-color: var(--background-color);
 }
 
-#visitMessage {
-    font-size: 1.5rem;
-    padding-bottom: 0.5rem;
-}
-
 #discoverCards div {
     margin: 1rem;
     padding: 1.5rem;
@@ -869,6 +864,7 @@ dialog::backdrop {
     background-color: var(--third-color);
     color: var(--primary-color);
 }
+
 /*------------------------------ FOOTER ------------------------------*/
 footer {
     display: flex;

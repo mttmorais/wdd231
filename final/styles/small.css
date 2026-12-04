@@ -2,7 +2,7 @@
     --primary-color: #123b5d;
     --secondary-color: #5dbdc4;
     --background-color: #f7f8f5;
-
+    --detail-color: #e6c272;
     --heading-font: "Quicksand", sans-serif;
     --body-font: "Poppins", sans-serif;
 }
@@ -18,13 +18,25 @@ body {
     font-family: var(--body-font);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: var(--heading-font);
+    color: var(--primary-color);
+}
+
+p {
+    font-family: var(--body-font);
+    line-height: 1.5;
+    font-size: 1.2rem;
 }
 
 main {
     width: 100%;
-    padding: 1rem;
+}
+
+.destination-page {
+    padding: 0 1rem;
 }
 
 /*------------------------ HEADER ------------------------*/
@@ -46,6 +58,7 @@ header img {
 header span {
     font-size: 1.7rem;
     color: var(--primary-color);
+    font-weight: 600;
 }
 
 /*------------------------ HAMBURGER NAVIGATION ------------------------*/
@@ -89,11 +102,237 @@ header span {
 }
 
 .navigation a:hover {
-    background-color: color-mix(in srgb, var(--secondary-color) 35%, transparent);
+    background-color: color-mix(in srgb, var(--secondary-color) 25%, transparent);
 }
 
 .current {
     background-color: color-mix(in srgb, var(--secondary-color) 50%, transparent);
+}
+
+/*------------------------ HOMEPAGE ------------------------*/
+
+/* HERO */
+.hero {
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    opacity: 0.8;
+    filter: brightness(60%);
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-content {
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--background-color) 30%, transparent);
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    transform: translate(-50%, -5%);
+    width: 90%;
+    padding: 1rem 1.5rem 0;
+    gap: 0.5rem;
+}
+
+.hero-content h1 {
+    margin: 0;
+}
+
+.hero-content p {
+    font-weight: 450;
+}
+
+.direct-button {
+    display: inline-block;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: 550;
+    margin-left: auto;
+    color: var(--primary-color);
+}
+
+.direct-button:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 95%, transparent);
+    box-shadow: 0 0 10px var(--background-color);
+    color: var(--secondary-color);
+}
+
+.direct-button::after {
+    content: "➜";
+    margin-left: 0.5rem;
+}
+
+.direct-button:hover::after {
+    color: var(--detail-color);
+}
+
+/* SPOTLIGHTS */
+#spotlights-cards {
+    box-shadow: none;
+    border-radius: none;
+    background-color: var(--background-color);
+    padding: 0;
+    margin: 1rem;
+}
+
+#spotlights-cards section {
+    grid-template-areas:
+        "picture name"
+        "picture address";
+}
+
+#spotlights-cards img {
+    width: 250px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    grid-area: picture;
+}
+
+#spotlights-cards h3 {
+    grid-area: name;
+    margin-left: 1rem;
+}
+
+#spotlights-cards p {
+    grid-area: address;
+    margin-left: 1rem;
+}
+
+.spotlights h2 {
+    padding: 1rem 1rem 0;
+    font-size: 1.8rem;
+}
+
+/* WEATHER */
+.weather div {
+    background-color: var(--background-color);
+    box-shadow: none;
+}
+.weather {
+    padding: 1rem;
+    background-color: var(--background-color);
+    border-radius: 10px;
+}
+
+.weather img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.weather h3 {
+    padding: 1rem 0;
+    font-size: 1.4rem;
+}
+
+#weather-forecast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 0;
+}
+
+#weather-forecast section {
+    background-color: color-mix(in srgb, var(--secondary-color) 30%, transparent);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+#weather-forecast section p {
+    padding: 0;
+    font-weight: 500;
+}
+
+/*------------------------ DESTINATION PAGE ------------------------*/
+#destinationsCards {
+    display: grid;
+    gap: 1.2rem;
+}
+
+div, #spotlights-cards section {
+    margin: 0;
+    padding: 1rem 1.5rem;
+    background-color: color-mix(in srgb, var(--secondary-color) 10%, transparent);
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--primary-color);
+    display: grid;
+    gap: 1rem;
+}
+
+div {
+    grid-template-areas:
+            "name"
+            "picture"
+            "description"
+            "address"
+            "button";
+}
+
+#destinationsCards div h2 {
+    grid-area: name;
+}
+
+#destinationsCards div figure {
+    grid-area: picture;
+
+    display: grid;
+    justify-content: center;
+    align-content: center;
+}
+
+#destinationsCards div img {
+    border-radius: 7px;
+    object-fit: contain;
+    box-shadow: 0 0 10px black;
+
+    transition: all 0.3s ease;
+}
+
+#destinationsCards div img:hover {
+    scale: 1.1;
+    opacity: 95%;
+    border-radius: 20px;
+}
+
+#destinationsCards div address {
+    grid-area: address;
+
+    font-size: 1.2rem;
+}
+
+#destinationsCards div p {
+    grid-area: description;
+}
+
+.destinationButton {
+    grid-area: button;
+
+    padding: 0.5rem 1rem;
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    margin: 0 auto;
+    text-decoration: none;
+    color: var(--primary-color);
+    text-align: center;
+    font-size: 1.3rem;
+    width: 215px;
+    height: 45px;
+}
+
+.destinationButton:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
 }
 
 /*------------------------------ FOOTER ------------------------------*/

@@ -19,10 +19,11 @@
 
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/medium.css">
     <link rel="stylesheet" href="styles/large.css">
 
     <link rel="icon" href="favicon.ico">
-    <script type="module" src="scripts/index.js"></script>
+    <script type="module" src="scripts/destinations.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,14 +42,16 @@
 
     <nav class="navigation">
         <ul>
-            <li><a class="current" href="index.html" title="Home">Home</a></li>
-            <li><a href="destinations.html" title="Destinations">Destinations</a></li>
+            <li><a href="index.html" title="Home">Home</a></li>
+            <li><a class="current" href="destinations.html" title="Destinations">Destinations</a></li>
             <li><a href="travel-tips.html" title="Travel Tips">Travel Tips</a></li>
         </ul>
     </nav>
 
-    <main>
+    <main class="destination-page">
         <h1>Destinations</h1>
+        <p id="visitMessage"></p>
+        <section id="destinationsCards"></section>
     </main>
 
     <footer>

@@ -1,7 +1,10 @@
-@media only screen and (min-width: 38rem) {
-    
-    header, main, nav, footer {
-        max-width: 900px;
+@media only screen and (min-width: 56rem) {
+
+    header,
+    main,
+    nav,
+    footer {
+        max-width: 1200px;
         margin: 0 auto;
     }
 
@@ -13,6 +16,7 @@
     header span {
         font-size: 2rem;
     }
+
     /* ---------- hamburger nav ----------- */
     .hamburguer {
         display: none;
@@ -26,10 +30,43 @@
     .navigation ul {
         display: flex;
         justify-content: space-evenly;
-        
+        align-items: stretch;
+    }
+
+    .navigation li {
+        display: flex;
+        flex: 1;
     }
 
     .navigation a {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
         border: none;
+    }
+
+    /* ---------- DESTINATIONS PAGE ----------- */
+    #destinationsCards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    #destinationsCards div {
+        display: grid;
+        grid-template-areas:
+            "name"
+            "picture"
+            "description"
+            "address"
+            "button";
+        gap: 1.5rem;
+    }
+
+    #spotlights-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
