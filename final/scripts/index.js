@@ -53,14 +53,6 @@ const weatherForecast = document.querySelector("#weather-forecast");
 const keysLat = 25.04331082184167;
 const keysLong = -81.53817807976125;
 
-// Everglades coordinates
-const evergladesLat = 25.708503928415983;
-const evergladesLong = -80.71664276083443;
-
-// Miami coordinates
-const miamiLat = 25.755828341134585;
-const miamiLong = -80.20823117887801;
-
 // select HTML elements
 const weatherURL = `https://api.openweathermap.org/data/2.5/weather?lat=${keysLat}&lon=${keysLong}&units=imperial&appid=efa317c51f3cc311c05ba9a702adc7bc`;
 const forecastURL = `https://api.openweathermap.org/data/2.5/forecast?lat=${keysLat}&lon=${keysLong}&units=imperial&appid=efa317c51f3cc311c05ba9a702adc7bc`;

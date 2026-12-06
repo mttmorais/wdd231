@@ -1,3 +1,4 @@
+45120, 3
 import { initializeNavigation, lastModification } from "./common-use.js";
 
 initializeNavigation();

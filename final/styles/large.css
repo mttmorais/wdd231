@@ -47,6 +47,49 @@
         border: none;
     }
 
+    /* ---------- HOMEPAGE ----------- */
+    /* HERO */
+    .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(600px, auto);
+    }
+
+    .hero-content {
+        z-index: 3;
+        width: 40%;
+        background-color: color-mix(in srgb, var(--background-color) 50%, transparent);
+    }
+
+    /* WEATHER */
+    .weather h2 {
+        position: absolute;
+        font-size: 1.8rem;
+        height: 50px;
+        text-align: center;
+        padding: 0.5rem;
+        z-index: 1;
+    }
+
+    #weather-current {
+        position: absolute;
+        font-weight: 450;
+        padding: 4rem 1rem 1rem;
+    }
+
+    .weather h2, #weather-current {
+        top: 8%;
+        left: 5%;
+        width: 180px;
+        color: var(--primary-color);
+        background-color: color-mix(in srgb, var(--background-color) 30%, transparent);
+        border-radius: 8px;
+    }
+
+    #weather-forecast {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.5rem;
+    }
+
     /* ---------- DESTINATIONS PAGE ----------- */
     #destinationsCards {
         display: grid;
