@@ -361,13 +361,19 @@ div, #spotlights-cards section {
     background-color: var(--secondary-color);
     color: var(--primary-color);
     font-size: 1.2rem;
-    font-weight: 450;
+    font-weight: 500;
+    cursor: pointer;
 }
 
-.openButton:hover {
+.openButton:hover, #closeButton:hover {
     background-color: var(--primary-color);
     color: var(--background-color);
     box-shadow: 0 0 10px var(--secondary-color);
+}
+
+#closeButton {
+    width: 50px;
+    height: 48px;
 }
 
 #tipsCards > h2 {
@@ -375,10 +381,17 @@ div, #spotlights-cards section {
 }
 
 #tipsDetails {
+    margin: auto;
     width: min(90%, 700px);
     padding: 1rem;
     border: none;
     border-radius: 10px;
+}
+
+#tipsDetails h2 {
+    border-bottom: 1px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
 }
 
 #tipsDetails::backdrop {
