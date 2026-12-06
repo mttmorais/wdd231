@@ -267,12 +267,11 @@ header span {
 
 div,
 #spotlights-cards section {
+    display: grid;
     margin: 0;
     padding: 1rem 1.5rem;
-    background-color: color-mix(in srgb, var(--secondary-color) 10%, transparent);
     border-radius: 10px;
     box-shadow: 0 0 10px var(--primary-color);
-    display: grid;
     gap: 1rem;
 }
 
@@ -354,7 +353,6 @@ div,
     content: "";
     position: absolute;
     bottom: 0;
-    left: 0;
     width: 100%;
     height: 70%;
     background: linear-gradient(to bottom, transparent, var(--background-color));
@@ -363,9 +361,8 @@ div,
 .card {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.7rem;
     padding: 1rem;
-    margin: 1rem;
     border-radius: 10px;
     background-color: color-mix(in srgb, var(--secondary-color) 10%, transparent);
     box-shadow: 0 0 10px var(--primary-color);
@@ -419,12 +416,11 @@ div,
     background: color-mix(in srgb, var(--primary-color) 75%, transparent);
 }
 
-dialog>div {
+dialog > div {
     display: grid;
     grid-template-columns: auto 48px;
     padding: 0;
     box-shadow: none;
-    background-color: white;
 }
 
 #tipsContent {
