@@ -119,7 +119,7 @@ header span {
     min-height: 400px;
 }
 
-.hero > img {
+.hero>img {
     grid-area: 1 / 1;
     width: 100%;
     opacity: 0.8;
@@ -222,6 +222,7 @@ header span {
     background-color: var(--background-color);
     box-shadow: none;
 }
+
 .weather {
     padding: 1rem;
     background-color: var(--background-color);
@@ -265,7 +266,8 @@ header span {
     gap: 1.2rem;
 }
 
-div, #spotlights-cards section {
+div,
+#spotlights-cards section {
     margin: 0;
     padding: 1rem 1.5rem;
     background-color: color-mix(in srgb, var(--secondary-color) 10%, transparent);
@@ -275,13 +277,14 @@ div, #spotlights-cards section {
     gap: 1rem;
 }
 
-#destinationsCards div, #spotlights-cards div {
+#destinationsCards div,
+#spotlights-cards div {
     grid-template-areas:
-            "name"
-            "picture"
-            "description"
-            "address"
-            "button";
+        "name"
+        "picture"
+        "description"
+        "address"
+        "button";
 }
 
 #destinationsCards div h2 {
@@ -341,6 +344,33 @@ div, #spotlights-cards section {
 }
 
 /*------------------------ TRAVEL TIPS PAGE ------------------------*/
+/* HERO */
+.hero-tips {
+    position: relative;
+    display: grid;
+    min-height: 400px;
+}
+
+.hero-tips::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to bottom, transparent, var(--background-color));
+}
+
+.hero-tips>img {
+    grid-area: 1 / 1;
+    width: 100%;
+    opacity: 0.8;
+    filter: brightness(60%);
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
 .card {
     display: flex;
     flex-direction: column;
@@ -353,7 +383,8 @@ div, #spotlights-cards section {
     line-height: 1.5;
 }
 
-.openButton, #closeButton {
+.openButton,
+#closeButton {
     margin: 0 auto;
     padding: 0.5rem 1rem;
     border: none;
@@ -365,7 +396,8 @@ div, #spotlights-cards section {
     cursor: pointer;
 }
 
-.openButton:hover, #closeButton:hover {
+.openButton:hover,
+#closeButton:hover {
     background-color: var(--primary-color);
     color: var(--background-color);
     box-shadow: 0 0 10px var(--secondary-color);
@@ -376,7 +408,7 @@ div, #spotlights-cards section {
     height: 48px;
 }
 
-#tipsCards > h2 {
+#tipsCards>h2 {
     padding: 1rem 1rem 0;
 }
 
@@ -398,7 +430,7 @@ div, #spotlights-cards section {
     background: color-mix(in srgb, var(--primary-color) 75%, transparent);
 }
 
-dialog > div {
+dialog>div {
     display: grid;
     grid-template-columns: auto 48px;
     padding: 0;
@@ -423,6 +455,7 @@ dialog > div {
     font-size: 1.2rem;
     line-height: 1.3;
 }
+
 /*------------------------------ FOOTER ------------------------------*/
 footer {
     display: flex;
