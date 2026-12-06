@@ -76,7 +76,8 @@
         padding: 4rem 1rem 1rem;
     }
 
-    .weather h2, #weather-current {
+    .weather h2,
+    #weather-current {
         top: 8%;
         left: 5%;
         width: 180px;
@@ -111,5 +112,21 @@
     #spotlights-cards {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ---------- TRAVEL TIPS PAGE ----------- */
+    .card {
+        margin: 0;
+    }
+
+    #tipsCards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    #tipsCards h2 {
+        grid-column: 1 / -1;
+        padding-top: 1rem;
     }
 }

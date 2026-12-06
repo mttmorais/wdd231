@@ -11,8 +11,7 @@ const card = document.querySelector("#tipsCards");
 
 const title = document.querySelector("#tipsDetails h2");
 const subTitle = document.querySelector("#tipsDetails h3");
-const subject = document.querySelector("#tipsDetails ul");
-const tips = document.querySelector("#tipsDetails p");
+const subject = document.querySelector("#tipsContent");
 
 // Add an click function to closeButton
 closeButton.addEventListener('click', () => {
@@ -21,8 +20,6 @@ closeButton.addEventListener('click', () => {
 
 // Get the information from "members.json"
 import { tips } from "../data/tips.mjs";
-
-tips()
 
 // Function do display the membership levels
 function displayTips(tips) {
@@ -54,32 +51,45 @@ function displayTips(tips) {
 // Function do show the membership information
 function showTips(info) {
 
-    // Add content
-    title.innerHTML = info.title;
-    subTitle.textContent = info.description
-    benefits.innerHTML = "";
+    // Add content to the dialog
+    title.textContent = info.description;
 
-    info.benefits.forEach(tip => {
+    // Clear previous content
+    subject.textContent = "";
+
+    // Loop through each tip
+    info.tips.forEach(tip => {
+        // Create the subtitle
+        const tipTitle = document.createElement("h3");
+        tipTitle.textContent = tip.title;
+
+        // Create a tip list
+        const tipList = document.createElement("ul");
+
+        // Create the list item
         const item = document.createElement("li");
-        item.textContent = benefit;
+        item.textContent = tip.description;
+        
+        // Add elements to the UL
+        tipList.appendChild(item);
 
-        benefits.appendChild(item);
+        // Add elements to the dialog
+        subject.appendChild(tipTitle);
+        subject.appendChild(tipList);
     });
 
-    tips.innerHTML = info.tips.description;
-
-    membershipDetails.showModal();
+    tipsDetails.showModal();
 
 }
 
 // Close the modal if click outside the dialog
-membershipDetails.addEventListener('click', (event) => {
+tipsDetails.addEventListener('click', (event) => {
     if (event.target === membershipDetails) {
-        membershipDetails.close();
+        tipsDetails.close();
     }
 });
 
-
+displayTips(tips);
 
 // ------------------------------------- FOOTER ------------------------------------------
 lastModification();
