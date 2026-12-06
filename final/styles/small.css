@@ -362,6 +362,7 @@ div,
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
+    margin: 1rem;
     padding: 1rem;
     border-radius: 10px;
     background-color: color-mix(in srgb, var(--secondary-color) 10%, transparent);
