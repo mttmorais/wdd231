@@ -31,6 +31,7 @@ function displaySpotlights(selectedDestinations) {
         // add image attribute
         image.setAttribute("src", destiny.photoUrl);
         image.setAttribute("alt", destiny.name);
+        image.setAttribute("loading", "lazy");
 
         // add element to the card
         card.appendChild(name);
@@ -146,21 +147,25 @@ function displayForecast(forecastData) {
 
 // display weather
 function displayWeather(data) {
+    // Create the elements
     const temperature = document.createElement("p");
     const feelsLike = document.createElement("p");
     const humidity = document.createElement("p");
     const icon = document.createElement("img");
     const description = document.createElement("p");
 
+    // Add content
     temperature.textContent = `${Math.round(data.main.temp)}°F`;
     feelsLike.textContent = `Feels Like: ${Math.round(data.main.feels_like)}°F`;
     humidity.textContent = `Humidity: ${data.main.humidity}%`;
 
+    // Create and add content
     const desc = data.weather[0].description.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
     icon.setAttribute("src", `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`);
     icon.setAttribute("alt", data.weather[0].description);
     description.textContent = desc;
 
+    // Add element to the currentWeather
     currentWeather.appendChild(temperature);
     currentWeather.appendChild(feelsLike);
     currentWeather.appendChild(humidity);

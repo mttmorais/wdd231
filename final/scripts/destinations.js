@@ -7,50 +7,55 @@ import { destinations } from "../data/destinations.mjs";
 
 const destinationsCards = document.querySelector("#destinationsCards");
 
-// create the members cards
+// Create the members cards
 const displayDestinations = (destinations) => {
     // Loop through the array of JSON items
-    destinations.forEach((destination) => {
-        // create card element
+    destinations.forEach((destination, index) => {
+        // Create card element
         const card = document.createElement('div');
 
-        // create title element
+        // Create title element
         const name = document.createElement('h2');
         name.textContent = destination.name;
         card.appendChild(name);
 
-        // create address element
+        // Create address element
         const address = document.createElement('address');
         address.textContent = destination.address;
         card.appendChild(address);
 
-        // create description element
+        // Create description element
         const description = document.createElement('p');
         description.textContent = destination.description;
         card.appendChild(description);
 
-        // create figure element
+        // Create figure element
         const figure = document.createElement('figure');
         card.appendChild(figure);
 
-        // create picture element
+        // Create picture element
         const picture = document.createElement('img');
         picture.setAttribute('src', destination.photoUrl);
         picture.setAttribute('alt', `Picture of ${destination.name}`);
-        picture.setAttribute('loading', 'lazy');
+        picture.setAttribute('width', '300');
+        picture.setAttribute('height', '200');
+
+        // Add loading lazy and fetchpriority only to the first img
+        picture.setAttribute('loading', index === 0 ? 'eager' : 'lazy');
+        picture.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
         figure.appendChild(picture);
 
-        // create button element
+        // Create button element
         const button = document.createElement('a');
         button.text = "More Information";
         button.classList.add("destinationButton");
         button.setAttribute('href', destination.url);
         button.setAttribute('target', '_blank');
-        button.setAttribute('alt', `${destination.name} website`);
-        button.setAttribute("rel", "noopner noreferrer");
+        button.setAttribute('aria-label', `More information about ${destination.name}`);
+        button.setAttribute("rel", "noopener noreferrer");
         card.appendChild(button);
 
-        // add card to the main div
+        // Add card to the main div
         destinationsCards.appendChild(card);
     });
 }

@@ -113,20 +113,36 @@ header span {
 /*------------------------ HOMEPAGE ------------------------*/
 
 /* HERO */
-.hero {
+.hero,
+.hero-tips {
     position: relative;
     display: grid;
     min-height: 400px;
 }
 
-.hero > img, .hero-tips>img {
+picture {
     grid-area: 1 / 1;
     width: 100%;
+    height: 100%;
+}
+
+.hero img,
+.hero-tips img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0.8;
     filter: brightness(60%);
-    height: auto;
-    object-fit: cover;
-    display: block;
+}
+
+.hero-tips::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to bottom, transparent, var(--background-color));
 }
 
 .hero-content {
@@ -179,11 +195,11 @@ header span {
 
 /* SPOTLIGHTS */
 #spotlights-cards {
-    box-shadow: none;
-    border-radius: none;
+    display: grid;
+    gap: 1rem;
     background-color: var(--background-color);
-    padding: 0;
     margin: 1rem;
+    text-align: center;
 }
 
 #spotlights-cards section {
@@ -198,21 +214,21 @@ header span {
     object-fit: cover;
     border-radius: 10px;
     grid-area: picture;
+    margin: 0 auto;
     box-shadow: 0 0 10px var(--primary-color);
 }
 
 #spotlights-cards h3 {
     grid-area: name;
-    margin-left: 1rem;
+    font-size: 1.3rem;
 }
 
 #spotlights-cards p {
     grid-area: address;
-    margin-left: 1rem;
 }
 
 .spotlights h2 {
-    padding: 1rem 1rem 0;
+    padding-left: 1rem;
     font-size: 1.8rem;
 }
 
@@ -242,7 +258,7 @@ header span {
 #weather-forecast {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding: 0;
+    gap: 1rem;
 }
 
 #weather-forecast section {
@@ -254,8 +270,11 @@ header span {
     box-shadow: 0 0 10px var(--primary-color);
 }
 
+#weather-forecast img {
+    margin: 0 auto;
+}
+
 #weather-forecast section p {
-    padding: 0;
     font-weight: 500;
 }
 
@@ -265,7 +284,7 @@ header span {
     gap: 1.2rem;
 }
 
-div,
+#destinationsCards div,
 #spotlights-cards section {
     display: grid;
     margin: 0;
@@ -275,8 +294,7 @@ div,
     gap: 1rem;
 }
 
-#destinationsCards div,
-#spotlights-cards div {
+#destinationsCards div {
     grid-template-areas:
         "name"
         "picture"
@@ -291,17 +309,20 @@ div,
 
 #destinationsCards div figure {
     grid-area: picture;
-
     display: grid;
     justify-content: center;
     align-content: center;
+    width: 100%;
 }
 
 #destinationsCards div img {
+    display: block;
+    width: 300px;
+    height: 200px;
+    max-width: 100%;
     border-radius: 7px;
-    object-fit: contain;
-    box-shadow: 0 0 10px black;
-
+    object-fit: cover;
+    box-shadow: 0 0 10px var(--primary-color);
     transition: all 0.3s ease;
 }
 
@@ -313,7 +334,6 @@ div,
 
 #destinationsCards div address {
     grid-area: address;
-
     font-size: 1.2rem;
 }
 
@@ -342,22 +362,6 @@ div,
 }
 
 /*------------------------ TRAVEL TIPS PAGE ------------------------*/
-/* HERO */
-.hero-tips {
-    position: relative;
-    display: grid;
-    min-height: 400px;
-}
-
-.hero-tips::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 70%;
-    background: linear-gradient(to bottom, transparent, var(--background-color));
-}
-
 .card {
     display: flex;
     flex-direction: column;
@@ -417,7 +421,7 @@ div,
     background: color-mix(in srgb, var(--primary-color) 75%, transparent);
 }
 
-dialog > div {
+dialog>div {
     display: grid;
     grid-template-columns: auto 48px;
     padding: 0;
@@ -457,21 +461,19 @@ footer {
     justify-content: center;
     align-items: center;
     gap: 1.25rem;
-    width: 100%;
-    height: auto;
     padding: 1rem;
-
-}
-
-.socialmedia a {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
 }
 
 .socialmedia img {
+    display: block;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     transition: transform 0.3s ease, filter 0.3s, opacity 0.3s ease;
+}
+
+.socialmedia a:last-child img {
+    transform: scale(1.14);
 }
 
 .socialmedia a:hover {
